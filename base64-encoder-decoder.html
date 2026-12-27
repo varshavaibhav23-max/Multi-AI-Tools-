@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Base64 Encoder &amp; Decoder – UTF-8 Safe Online Tool | Toolora</title>
+  <meta name="description" content="Encode plain text to Base64 or decode Base64 strings back to readable UTF-8 text. Supports emojis, international characters, and URL-safe mode.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://toolmitrain.in/tools/base64-encoder-decoder.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Toolora">
+  <meta property="og:title" content="Free Base64 Encoder &amp; Decoder – UTF-8 Safe Online Tool | Toolora">
+  <meta property="og:description" content="Encode plain text to Base64 or decode Base64 strings back to readable UTF-8 text. Supports emojis, international characters, and URL-safe mode.">
+  <meta property="og:url" content="https://toolmitrain.in/tools/base64-encoder-decoder.html">
+  <meta property="og:image" content="https://toolmitrain.in/assets/images/og-banner.jpg">
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free Base64 Encoder &amp; Decoder – UTF-8 Safe Online Tool | Toolora">
+  <meta name="twitter:description" content="Encode plain text to Base64 or decode Base64 strings back to readable UTF-8 text. Supports emojis, international characters, and URL-safe mode.">
+  <meta name="twitter:image" content="https://toolmitrain.in/assets/images/og-banner.jpg">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Theme loaded synchronously to prevent flash -->
+  <script src="../js/theme.js"></script>
+
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/tools.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://toolmitrain.in/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Developer Tools",
+      "item": "https://toolmitrain.in/#developer-tools"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Base64 Encoder/Decoder",
+      "item": "https://toolmitrain.in/tools/base64-encoder-decoder.html"
+    }
+  ]
+}
+  </script>
+</head>
+<body data-tool="base64-encoder-decoder">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="../index.html" class="brand-logo" aria-label="Toolora Home">
+        <svg class="logo-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true"><defs><linearGradient id="brandGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#0f62fe"/><stop offset="100%" stop-color="#0891b2"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#brandGrad)"/><rect x="14" y="14" width="16" height="16" rx="4" fill="#fff"/><rect x="34" y="14" width="16" height="16" rx="8" fill="#bae6fd"/><rect x="14" y="34" width="16" height="16" rx="4" fill="#bae6fd"/><path d="M36 42L41 47L51 37" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Tool<em>ora</em></span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Main navigation">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#all-tools">All Tools</a>
+        <a href="../index.html#image-tools">Image Tools</a>
+        <a href="../index.html#pdf-tools">PDF Tools</a>
+        <a href="../index.html#calculator-tools">Calculator Tools</a>
+        <a href="../index.html#text-tools">Text Tools</a>
+        <a href="../index.html#developer-tools">Developer Tools</a>
+        <a href="../index.html#utility-tools">Utility Tools</a>
+        <a href="../about.html">About Us</a>
+        <a href="../contact.html">Contact Us</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="header-search">
+          <span class="search-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></span>
+          <input type="search" id="headerSearchInput" placeholder="Search tools..." aria-label="Search tools" autocomplete="off">
+          <div class="search-dropdown" id="headerSearchDropdown" role="listbox" aria-label="Tool search results"></div>
+        </div>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Switch to dark mode" title="Toggle dark/light theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileNav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+    <div class="mobile-search-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="search" id="mobileSearchInput" placeholder="Search all 30 tools..." aria-label="Search all tools" autocomplete="off">
+      <div class="search-dropdown" id="mobileSearchDropdown" role="listbox"></div>
+    </div>
+    <div class="mobile-nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#all-tools">All Tools</a>
+      <a href="../index.html#image-tools">Image Tools</a>
+      <a href="../index.html#pdf-tools">PDF Tools</a>
+      <a href="../index.html#calculator-tools">Calculator Tools</a>
+      <a href="../index.html#text-tools">Text Tools</a>
+      <a href="../index.html#developer-tools">Developer Tools</a>
+      <a href="../index.html#utility-tools">Utility Tools</a>
+      <a href="../about.html">About Us</a>
+      <a href="../contact.html">Contact Us</a>
+    </div>
+  </div>
+
+  <main id="main-content">
+
+    <section class="tool-page-header">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span class="sep">/</span>
+          <a href="../index.html#developer-tools">Developer Tools</a>
+          <span class="sep">/</span>
+          <span class="current">Base64 Encoder/Decoder</span>
+        </nav>
+        <div class="tool-header-meta">
+          <div class="tool-header-icon cat-dev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+          <div>
+            <h1>Base64 Encoder/Decoder</h1>
+            <p class="tool-intro">Convert any text—including accented characters and emojis—into Base64 or decode Base64 strings back to UTF-8 text with optional URL-safe alphabet formatting.</p>
+            <span class="privacy-badge-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg> Processed locally in your browser — no file uploads</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="tool-main">
+      <div class="container">
+        <section class="tool-workspace" aria-label="Base64 Encoder/Decoder workspace">
+          <div class="form-group">
+            <label class="checkbox-label"><input type="checkbox" id="b64UrlSafe"> Use URL-safe Base64 (- and _ instead of + and /, omit trailing =)</label>
+          </div>
+          <div class="split-grid">
+            <div class="form-group">
+              <label for="b64Input" class="form-label">Input (Plain Text or Base64)</label>
+              <textarea id="b64Input" class="tool-textarea code-area" rows="9" placeholder="Enter text to encode or Base64 string to decode..."></textarea>
+            </div>
+            <div class="form-group">
+              <label for="b64Output" class="form-label">Output</label>
+              <textarea id="b64Output" class="tool-textarea code-area" rows="9" readonly placeholder="Result appears here..."></textarea>
+            </div>
+          </div>
+          <div class="action-bar">
+            <button type="button" class="btn btn-primary" id="b64EncodeBtn">Encode → Base64</button>
+            <button type="button" class="btn btn-primary" id="b64DecodeBtn">Decode ← Base64</button>
+            <button type="button" class="btn btn-secondary" id="b64SwapBtn">Swap</button>
+            <button type="button" class="btn btn-success" id="b64CopyBtn">Copy Output</button>
+            <button type="button" class="btn btn-ghost" id="b64ClearBtn">Clear</button>
+          </div>
+        </section>
+
+        <div class="tool-info-sections">
+          <section class="info-block">
+            <h2>How to Use Base64 Encoder/Decoder</h2>
+            <ol class="instruction-list">
+            <li>Enter plain text or a Base64-encoded string into the Input box.</li>
+            <li>Optionally enable URL-safe Base64 for JWT-style or query-string tokens.</li>
+            <li>Click Encode → Base64 or Decode ← Base64 and copy the result.</li>
+            </ol>
+          </section>
+
+          <section class="info-block">
+            <h2>Features &amp; Benefits</h2>
+            <div class="benefits-grid">
+            <div class="benefit-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>Properly encodes multi-byte UTF-8 text using TextEncoder/TextDecoder.</span></div>
+            <div class="benefit-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>Accepts both standard and URL-safe Base64 when decoding.</span></div>
+            <div class="benefit-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>Runs strictly in browser memory with clear invalid-input messages.</span></div>
+            </div>
+          </section>
+
+          <section class="info-block">
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq-list" style="max-width:none;margin:0;">
+          <details class="faq-item">
+            <summary>Is Base64 encryption?</summary>
+            <div class="faq-answer">No! Base64 is only an encoding format—anyone can decode it immediately. Never use Base64 to protect passwords or secrets.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Need to encode an image file?</summary>
+            <div class="faq-answer">Use our dedicated Image to Base64 Converter tool to generate Data URIs and CSS snippets from photos.</div>
+          </details>
+            </div>
+          </section>
+        </div>
+
+        <section class="related-tools-section">
+          <h2>Related Tools</h2>
+          <div class="tools-grid">
+        <a href="../tools/image-to-base64.html" class="tool-card">
+          <div class="tool-card-top">
+            <span class="tool-icon cat-image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></span>
+            <span class="tool-badge">Image</span>
+          </div>
+          <h3>Image to Base64 Converter</h3>
+          <p>Encode any image into a Base64 data URI, HTML img tag, or CSS rule.</p>
+          <span class="tool-card-link">Open Tool <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </a>
+        <a href="../tools/url-encoder-decoder.html" class="tool-card">
+          <div class="tool-card-top">
+            <span class="tool-icon cat-dev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+            <span class="tool-badge">Dev & SEO</span>
+          </div>
+          <h3>URL Encoder/Decoder</h3>
+          <p>Encode or decode URL query components and full web addresses.</p>
+          <span class="tool-card-link">Open Tool <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </a>
+        <a href="../tools/json-formatter.html" class="tool-card">
+          <div class="tool-card-top">
+            <span class="tool-icon cat-dev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+            <span class="tool-badge">Dev & SEO</span>
+          </div>
+          <h3>JSON Formatter</h3>
+          <p>Format, validate, beautify, and minify JSON with clear error locations.</p>
+          <span class="tool-card-link">Open Tool <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </a>
+        <a href="../tools/password-generator.html" class="tool-card">
+          <div class="tool-card-top">
+            <span class="tool-icon cat-util"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
+            <span class="tool-badge">Utility</span>
+          </div>
+          <h3>Password Generator</h3>
+          <p>Create cryptographically secure random passwords with strength metering.</p>
+          <span class="tool-card-link">Open Tool <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </a>
+          </div>
+        </section>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="../index.html" class="brand-logo">
+            <svg class="logo-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true"><defs><linearGradient id="brandGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#0f62fe"/><stop offset="100%" stop-color="#0891b2"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#brandGrad)"/><rect x="14" y="14" width="16" height="16" rx="4" fill="#fff"/><rect x="34" y="14" width="16" height="16" rx="8" fill="#bae6fd"/><rect x="14" y="34" width="16" height="16" rx="4" fill="#bae6fd"/><path d="M36 42L41 47L51 37" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Tool<em>ora</em></span>
+          </a>
+          <p>30 free, fast, privacy-first online tools for text, images, PDFs, calculations, web development, and everyday tasks—processed directly in your browser.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../index.html#all-tools">All Tools</a></li>
+            <li><a href="../about.html">About Us</a></li>
+            <li><a href="../contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Legal Pages</h4>
+          <ul>
+            <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="../terms-and-conditions.html">Terms and Conditions</a></li>
+            <li><a href="../disclaimer.html">Disclaimer</a></li>
+            <li><a href="../cookie-policy.html">Cookie Policy</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Connect With Us</h4>
+          <p style="font-size:0.86rem;color:var(--text-secondary);margin-bottom:12px;">Follow for updates, tips, and new free browser tools.</p>
+          <div class="social-links" aria-label="Social media links">
+            <a href="https://facebook.com/yourpage" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg></a>
+            <a href="https://instagram.com/yourpage" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+            <a href="https://youtube.com/@yourchannel" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+            <a href="https://x.com/yourhandle" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" title="X (Twitter)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span class="current-year">2026</span> Toolora. All rights reserved.</p>
+        <p class="footer-privacy-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg> Your files stay on your device — processed locally in your browser.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js" defer></script>
+  <script src="../js/search.js" defer></script>
+  <script src="../js/tools/developer-tools.js" defer></script>
+</body>
+</html>
