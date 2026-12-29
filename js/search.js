@@ -15,6 +15,10 @@ window.TOOLORA_TOOLS = [
   { slug: "image-format-converter", title: "Image Format Converter", category: "Image Tools", catKey: "image", desc: "Convert images between JPG, PNG, and WebP right in your browser.", keywords: "convert jpg png webp format transform image" },
   { slug: "image-cropper", title: "Image Cropper", category: "Image Tools", catKey: "image", desc: "Crop images interactively with custom boxes and preset aspect ratios.", keywords: "crop trim cut photo aspect ratio 16:9 1:1 4:3" },
   { slug: "image-to-base64", title: "Image to Base64 Converter", category: "Image Tools", catKey: "image", desc: "Encode any image into a Base64 data URI, HTML img tag, or CSS rule.", keywords: "image base64 data uri encode css html inline" },
+  { slug: "compress-image-to-kb", title: "Exact KB Image Compressor", category: "Image Tools", catKey: "image", desc: "Compress JPG and WebP photos to exact 20KB, 50KB, or 100KB form limits.", keywords: "compress image 20kb 50kb 100kb exact kb size exam form" },
+  { slug: "passport-photo-maker", title: "Passport Size Photo Maker", category: "Image Tools", catKey: "image", desc: "Create 3.5×4.5 cm passport photo sheets (1, 6, 8, or 12 at 300 DPI).", keywords: "passport size photo maker sheet a4 3.5x4.5 visa id" },
+  { slug: "signature-resizer", title: "Signature Resizer", category: "Image Tools", catKey: "image", desc: "Resize signatures to 140×60 or custom pixels with clean B&W contrast.", keywords: "signature resizer 140x60 20kb exam form black white" },
+  { slug: "image-rotate-watermark", title: "Rotate, Flip & Watermark Image", category: "Image Tools", catKey: "image", desc: "Rotate 90°, flip images, and add customizable text watermarks locally.", keywords: "rotate flip mirror watermark text image photo copyright" },
 
   // Calculator Tools
   { slug: "percentage-calculator", title: "Percentage Calculator", category: "Calculator Tools", catKey: "calc", desc: "Calculate percentages, percentage change, increase, and discount values.", keywords: "percent percentage change discount increase decrease ratio" },
