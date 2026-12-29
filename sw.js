@@ -1,6 +1,11 @@
-self.options = {
-    "domain": "5gvci.com",
-    "zoneId": 12583289
-}
-self.lary = ""
-importScripts('https://5gvci.com/act/files/service-worker.min.js?r=sw')
+// Unregister legacy third-party push notification service worker
+self.addEventListener("install", () => self.skipWaiting());
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    self.registration.unregister().then(() =>
+      self.clients.matchAll({ type: "window" }).then((clients) => {
+        clients.forEach((client) => client.navigate(client.url));
+      })
+    )
+  );
+});

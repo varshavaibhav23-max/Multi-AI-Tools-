@@ -162,6 +162,7 @@ document.addEventListener("DOMContentLoaded", function () {
     window.initDropzone(dropzone, fileInput, async (files) => {
       const file = files[0];
       if (!file) return;
+      if (!window.PDFLib) return window.showToast("PDF library failed to load.", "error");
       try {
         currentBuf = await file.arrayBuffer();
         const doc = await window.PDFLib.PDFDocument.load(currentBuf);
@@ -224,14 +225,22 @@ document.addEventListener("DOMContentLoaded", function () {
     window.initDropzone(dropzone, fileInput, async (files) => {
       const file = files[0];
       if (!file) return;
-      currentBytes = new Uint8Array(await file.arrayBuffer());
-      fileName = file.name.replace(/\.pdf$/i, "");
-      workspace.style.display = "block";
-      gallery.innerHTML = "";
-      renderedPages = [];
-      zipBtn.disabled = true;
-      progressFill.style.width = "0%";
-      statusEl.textContent = `Loaded "${file.name}" (${window.formatBytes(file.size)}). Click Convert to Images.`;
+      if (file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")) {
+        window.showToast("Please select a valid PDF file.", "warning");
+        return;
+      }
+      try {
+        currentBytes = new Uint8Array(await file.arrayBuffer());
+        fileName = file.name.replace(/\.pdf$/i, "");
+        workspace.style.display = "block";
+        gallery.innerHTML = "";
+        renderedPages = [];
+        zipBtn.disabled = true;
+        progressFill.style.width = "0%";
+        statusEl.textContent = `Loaded "${file.name}" (${window.formatBytes(file.size)}). Click Convert to Images.`;
+      } catch (err) {
+        window.showToast("Could not read this PDF file.", "error");
+      }
     });
 
     convertBtn?.addEventListener("click", async () => {
@@ -323,16 +332,16 @@ document.addEventListener("DOMContentLoaded", function () {
       listEl.innerHTML = images.map((img, i) => `
         <div class="file-item">
           <div class="file-item-info">
-            <img src="${img.dataUrl}" alt="" class="file-item-thumb">
+            <img src="${img.dataUrl}" alt="${window.escapeHtml(img.name)}" class="file-item-thumb">
             <div style="min-width:0;">
               <div class="file-item-name">${window.escapeHtml(img.name)}</div>
               <div class="file-item-meta">${window.formatBytes(img.size)}</div>
             </div>
           </div>
           <div class="file-item-actions">
-            <button type="button" class="btn btn-secondary btn-sm" data-mv="up" data-i="${i}" ${i === 0 ? "disabled" : ""}>↑</button>
-            <button type="button" class="btn btn-secondary btn-sm" data-mv="down" data-i="${i}" ${i === images.length - 1 ? "disabled" : ""}>↓</button>
-            <button type="button" class="btn btn-danger btn-sm" data-rm="${i}">✕</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-mv="up" data-i="${i}" ${i === 0 ? "disabled" : ""} aria-label="Move image up">↑</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-mv="down" data-i="${i}" ${i === images.length - 1 ? "disabled" : ""} aria-label="Move image down">↓</button>
+            <button type="button" class="btn btn-danger btn-sm" data-rm="${i}" aria-label="Remove image">✕</button>
           </div>
         </div>
       `).join("");
@@ -350,7 +359,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
       listEl.querySelectorAll("[data-rm]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          images.splice(parseInt(btn.getAttribute("data-rm"), 10), 1);
+          const idx = parseInt(btn.getAttribute("data-rm"), 10);
+          if (images[idx]?.dataUrl) URL.revokeObjectURL(images[idx].dataUrl);
+          images.splice(idx, 1);
           renderList();
         });
       });
@@ -368,13 +379,19 @@ document.addEventListener("DOMContentLoaded", function () {
             const ctx = c.getContext("2d");
             ctx.drawImage(img, 0, 0);
             c.toBlob(async (blob) => {
-              resolve({ bytes: await blob.arrayBuffer(), width: img.naturalWidth, height: img.naturalHeight });
+              if (!blob) return reject(new Error(`Failed to convert "${file.name}" to PNG.`));
+              try {
+                const bytes = await blob.arrayBuffer();
+                resolve({ bytes, width: img.naturalWidth, height: img.naturalHeight });
+              } catch (err) {
+                reject(err);
+              }
             }, "image/png");
           };
-          img.onerror = reject;
+          img.onerror = () => reject(new Error(`Could not decode "${file.name}".`));
           img.src = reader.result;
         };
-        reader.onerror = reject;
+        reader.onerror = () => reject(new Error(`Could not read "${file.name}".`));
         reader.readAsDataURL(file);
       });
     }
@@ -400,12 +417,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
         for (const item of images) {
           let embedded;
-          if (item.file.type === "image/jpeg") {
-            embedded = await doc.embedJpg(await item.file.arrayBuffer());
-          } else if (item.file.type === "image/png") {
-            embedded = await doc.embedPng(await item.file.arrayBuffer());
-          } else {
-            // WebP / GIF / BMP -> convert to PNG bytes via Canvas
+          try {
+            if (item.file.type === "image/jpeg") {
+              embedded = await doc.embedJpg(await item.file.arrayBuffer());
+            } else if (item.file.type === "image/png") {
+              embedded = await doc.embedPng(await item.file.arrayBuffer());
+            } else {
+              const converted = await fileToPngBytes(item.file);
+              embedded = await doc.embedPng(converted.bytes);
+            }
+          } catch (_) {
+            // Fallback for misnamed files or non-standard encoding (e.g., WebP renamed .jpg)
             const converted = await fileToPngBytes(item.file);
             embedded = await doc.embedPng(converted.bytes);
           }
@@ -480,6 +502,7 @@ document.addEventListener("DOMContentLoaded", function () {
     window.initDropzone(dropzone, fileInput, async (files) => {
       const file = files[0];
       if (!file) return;
+      if (!window.PDFLib) return window.showToast("PDF library failed to load.", "error");
       try {
         currentBuf = await file.arrayBuffer();
         const doc = await window.PDFLib.PDFDocument.load(currentBuf);
@@ -503,40 +526,61 @@ document.addEventListener("DOMContentLoaded", function () {
         const pages = doc.getPages();
         const total = pages.length;
         const size = Math.max(6, Math.min(48, parseInt(fontSizeInput.value, 10) || 11));
-        const startNum = parseInt(startNumInput.value, 10) || 1;
+        const parsedStart = parseInt(startNumInput.value, 10);
+        const startNum = Number.isNaN(parsedStart) ? 1 : parsedStart;
         const margin = Math.max(8, parseInt(marginInput.value, 10) || 24);
         const pos = posSel.value;
+        const skipFirst = skipFirstChk.checked;
+        const numberedCount = skipFirst ? Math.max(1, total - 1) : total;
 
         pages.forEach((page, idx) => {
-          if (skipFirstChk.checked && idx === 0) return;
-          const displayNum = startNum + idx;
-          const displayTotal = startNum + total - 1;
+          if (skipFirst && idx === 0) return;
+          const seqIdx = skipFirst ? idx - 1 : idx;
+          const displayNum = startNum + seqIdx;
+          const displayTotal = startNum + numberedCount - 1;
           let label = String(displayNum);
           if (formatSel.value === "of") label = `Page ${displayNum} of ${displayTotal}`;
           else if (formatSel.value === "dash") label = `- ${displayNum} -`;
           else if (formatSel.value === "slash") label = `${displayNum} / ${displayTotal}`;
 
           const { width, height } = page.getSize();
+          const rotation = ((page.getRotation().angle || 0) % 360 + 360) % 360;
           const textW = font.widthOfTextAtSize(label, size);
           const isTop = pos.startsWith("top");
           const isLeft = pos.endsWith("left");
           const isRight = pos.endsWith("right");
 
-          const x = isLeft ? margin : isRight ? width - textW - margin : (width - textW) / 2;
-          const y = isTop ? height - margin - size : margin;
+          // Map visual position cleanly when pages carry PDF rotation flags
+          let x = isLeft ? margin : isRight ? width - textW - margin : (width - textW) / 2;
+          let y = isTop ? height - margin - size : margin;
+          let rotate = window.PDFLib.degrees(0);
+          if (rotation === 90) {
+            rotate = window.PDFLib.degrees(90);
+            x = isTop ? margin + size : width - margin;
+            y = isLeft ? margin : isRight ? height - textW - margin : (height - textW) / 2;
+          } else if (rotation === 180) {
+            rotate = window.PDFLib.degrees(180);
+            x = isLeft ? width - margin : isRight ? margin + textW : (width + textW) / 2;
+            y = isTop ? margin + size : height - margin;
+          } else if (rotation === 270) {
+            rotate = window.PDFLib.degrees(270);
+            x = isTop ? width - margin - size : margin;
+            y = isLeft ? height - margin : isRight ? margin + textW : (height + textW) / 2;
+          }
 
           page.drawText(label, {
             x,
             y,
             size,
             font,
+            rotate,
             color: window.PDFLib.rgb(0.22, 0.25, 0.32)
           });
         });
 
         const bytes = await doc.save();
         window.downloadBlob(new Blob([bytes], { type: "application/pdf" }), `${fileName}-numbered.pdf`);
-        statusEl.textContent = `Success! Added page numbers to ${total} page(s).`;
+        statusEl.textContent = `Success! Added page numbers to ${numberedCount} page(s).`;
         window.showToast("Numbered PDF downloaded!", "success");
       } catch (err) {
         statusEl.textContent = `Error: ${err.message}`;

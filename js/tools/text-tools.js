@@ -98,11 +98,18 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     function toTitleCase(str) {
-      return str.toLowerCase().split(/(\s+)/).map((tok, idx, arr) => {
-        if (/^\s+$/.test(tok)) return tok;
-        const isFirst = idx === 0;
-        const isLast = idx === arr.length - 1;
-        if (!isFirst && !isLast && smallWords.has(tok)) return tok;
+      const tokens = str.toLowerCase().split(/(\s+)/);
+      let firstWordIdx = -1;
+      let lastWordIdx = -1;
+      tokens.forEach((tok, idx) => {
+        if (!/^\s*$/.test(tok)) {
+          if (firstWordIdx === -1) firstWordIdx = idx;
+          lastWordIdx = idx;
+        }
+      });
+      return tokens.map((tok, idx) => {
+        if (/^\s*$/.test(tok)) return tok;
+        if (idx !== firstWordIdx && idx !== lastWordIdx && smallWords.has(tok)) return tok;
         return tok.charAt(0).toUpperCase() + tok.slice(1);
       }).join("");
     }
@@ -197,6 +204,10 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     document.getElementById("dlrProcessBtn")?.addEventListener("click", () => {
+      if (!input.value.trim()) {
+        window.showToast("Please paste some lines first.", "warning");
+        return;
+      }
       processLines();
       window.showToast("Duplicate lines removed!", "success");
     });
@@ -246,7 +257,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
     input.addEventListener("input", reverseText);
     mode.addEventListener("change", reverseText);
-    document.getElementById("trReverseBtn")?.addEventListener("click", () => { reverseText(); window.showToast("Text reversed!", "success"); });
+    document.getElementById("trReverseBtn")?.addEventListener("click", () => {
+      if (!input.value.trim()) {
+        window.showToast("Please enter some text first.", "warning");
+        return;
+      }
+      reverseText();
+      window.showToast("Text reversed!", "success");
+    });
     document.getElementById("trCopyBtn")?.addEventListener("click", () => window.copyText(output.value, "Reversed text copied!"));
     document.getElementById("trSwapBtn")?.addEventListener("click", () => {
       const tmp = input.value;

@@ -36,7 +36,7 @@ document.addEventListener("DOMContentLoaded", function () {
         statusEl.className = "status-pill";
         statusEl.textContent = "Waiting for input";
         statsEl.textContent = "";
-        return;
+        return false;
       }
       try {
         const parsed = JSON.parse(raw);
@@ -47,15 +47,23 @@ document.addEventListener("DOMContentLoaded", function () {
         const nodes = countNodes(parsed);
         const type = Array.isArray(parsed) ? `Array (${parsed.length} items)` : typeof parsed === "object" && parsed !== null ? `Object (${Object.keys(parsed).length} keys)` : typeof parsed;
         statsEl.textContent = `${type} • ${nodes} nodes • ${formatted.length.toLocaleString()} chars`;
+        return true;
       } catch (err) {
         setStatus(false, "✕ Invalid JSON");
         output.value = `Syntax Error:\n${err.message}`;
         statsEl.textContent = "";
+        return false;
       }
     }
 
-    document.getElementById("jsonBeautifyBtn")?.addEventListener("click", () => { formatJson(false); window.showToast("JSON formatted!", "success"); });
-    document.getElementById("jsonMinifyBtn")?.addEventListener("click", () => { formatJson(true); window.showToast("JSON minified!", "success"); });
+    document.getElementById("jsonBeautifyBtn")?.addEventListener("click", () => {
+      if (formatJson(false)) window.showToast("JSON formatted!", "success");
+      else window.showToast(input.value.trim() ? "Invalid JSON syntax." : "Paste JSON first.", "warning");
+    });
+    document.getElementById("jsonMinifyBtn")?.addEventListener("click", () => {
+      if (formatJson(true)) window.showToast("JSON minified!", "success");
+      else window.showToast(input.value.trim() ? "Invalid JSON syntax." : "Paste JSON first.", "warning");
+    });
     document.getElementById("jsonValidateBtn")?.addEventListener("click", () => formatJson(false));
     document.getElementById("jsonCopyBtn")?.addEventListener("click", () => window.copyText(output.value, "JSON copied!"));
     document.getElementById("jsonDownloadBtn")?.addEventListener("click", () => {
@@ -82,24 +90,37 @@ document.addEventListener("DOMContentLoaded", function () {
     const savedEl = document.getElementById("minSaved");
 
     function minifyHtml(code) {
-      return code
+      const preserved = [];
+      const token = (i) => `__TOOLORA_PRESERVE_${i}__`;
+      let safe = code.replace(/<(pre|code|textarea|script|style)\b[\s\S]*?<\/\1>/gi, (m) => {
+        const idx = preserved.push(m) - 1;
+        return token(idx);
+      });
+      safe = safe
         .replace(/<!--(?!\[if)[\s\S]*?-->/g, "")
         .replace(/>\s+</g, "><")
         .replace(/\s{2,}/g, " ")
         .trim();
+      return safe.replace(/__TOOLORA_PRESERVE_(\d+)__/g, (_, idx) => preserved[Number(idx)]);
     }
 
     function minifyCss(code) {
-      return code
+      const preserved = [];
+      const save = (m) => `__TOOLORA_CSS_${preserved.push(m) - 1}__`;
+      let safe = code
         .replace(/\/\*[\s\S]*?\*\//g, "")
-        .replace(/\s*([{};:,>~+])\s*/g, "$1")
+        .replace(/(["'])(?:\\.|(?!\1)[\s\S])*\1/g, save)
+        .replace(/calc\([^)]*\)/gi, save);
+      safe = safe
+        .replace(/\s*([{};:,>~])\s*/g, "$1")
         .replace(/;}/g, "}")
         .replace(/\s+/g, " ")
         .trim();
+      return safe.replace(/__TOOLORA_CSS_(\d+)__/g, (_, idx) => preserved[Number(idx)]);
     }
 
     function minifyJs(code) {
-      // Safe tokenizer-lite that preserves quoted strings and regex/template literals
+      // Tokenizer preserving strings, template literals, regex literals, and ASI newlines
       let out = "";
       let i = 0;
       const n = code.length;
@@ -135,9 +156,39 @@ document.addEventListener("DOMContentLoaded", function () {
           i += 2;
           continue;
         }
-        // Collapse whitespace while keeping identifier separation
-        if (/\s/.test(ch)) {
-          while (i < n && /\s/.test(code[i])) i++;
+        // Regex literal heuristic (when '/' follows operator, delimiter, keyword, or line start)
+        if (ch === "/" && next !== "/" && next !== "*") {
+          const prevTrim = out.trimEnd();
+          const lastChar = prevTrim[prevTrim.length - 1] || "";
+          const canStartRegex = !lastChar || "=(,[!&|?:;{}~^+-*/%<>".includes(lastChar) || /\b(return|case|throw|in|of|typeof|void|delete|new|else|do)$/.test(prevTrim);
+          if (canStartRegex) {
+            let j = i + 1;
+            let inClass = false;
+            let isRegex = false;
+            while (j < n && code[j] !== "\n") {
+              if (code[j] === "\\") { j += 2; continue; }
+              if (code[j] === "[") inClass = true;
+              else if (code[j] === "]") inClass = false;
+              else if (code[j] === "/" && !inClass) { isRegex = true; j++; break; }
+              j++;
+            }
+            if (isRegex) {
+              while (j < n && /[a-z]/i.test(code[j])) j++;
+              out += code.slice(i, j);
+              i = j;
+              continue;
+            }
+          }
+        }
+        // Preserve newlines to avoid breaking Automatic Semicolon Insertion (ASI)
+        if (ch === "\n" || ch === "\r") {
+          while (i < n && (code[i] === "\n" || code[i] === "\r" || code[i] === " " || code[i] === "\t")) i++;
+          if (out && !out.endsWith("\n")) out += "\n";
+          continue;
+        }
+        // Collapse horizontal whitespace while keeping identifier separation
+        if (ch === " " || ch === "\t") {
+          while (i < n && (code[i] === " " || code[i] === "\t")) i++;
           const prev = out[out.length - 1] || "";
           const after = code[i] || "";
           const needsSpace =
@@ -160,7 +211,7 @@ document.addEventListener("DOMContentLoaded", function () {
         origEl.textContent = "0 B";
         outEl.textContent = "0 B";
         savedEl.textContent = "0%";
-        return;
+        return false;
       }
       let result = "";
       if (typeSel.value === "html") result = minifyHtml(code);
@@ -174,9 +225,13 @@ document.addEventListener("DOMContentLoaded", function () {
       outEl.textContent = window.formatBytes(bOut);
       const pct = bIn > 0 ? (((bIn - bOut) / bIn) * 100).toFixed(1) : "0";
       savedEl.textContent = `${pct}%`;
+      return true;
     }
 
-    document.getElementById("minRunBtn")?.addEventListener("click", () => { runMinify(); window.showToast("Code minified!", "success"); });
+    document.getElementById("minRunBtn")?.addEventListener("click", () => {
+      if (runMinify()) window.showToast("Code minified!", "success");
+      else window.showToast("Paste code to minify first.", "warning");
+    });
     document.getElementById("minCopyBtn")?.addEventListener("click", () => window.copyText(output.value, "Minified code copied!"));
     document.getElementById("minDownloadBtn")?.addEventListener("click", () => {
       if (!output.value) return;
@@ -308,7 +363,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const serpDesc = document.getElementById("serpDesc");
 
     function esc(s) {
-      return (s || "").replace(/"/g, "&quot;");
+      return window.escapeHtml(s || "");
     }
 
     function updateMeta() {

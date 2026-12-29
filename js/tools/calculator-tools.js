@@ -200,9 +200,15 @@ document.addEventListener("DOMContentLoaded", function () {
       const totalDays = Math.floor(diffMs / 86400000);
       const totalWeeks = Math.floor(totalDays / 7);
 
-      let nextBday = new Date(asOf.getFullYear(), dob.getMonth(), dob.getDate());
+      const bdayMonth = dob.getMonth();
+      const bdayDay = dob.getDate();
+      const makeBirthday = (year) => {
+        const lastDay = new Date(year, bdayMonth + 1, 0).getDate();
+        return new Date(year, bdayMonth, Math.min(bdayDay, lastDay));
+      };
+      let nextBday = makeBirthday(asOf.getFullYear());
       if (nextBday < asOf) {
-        nextBday = new Date(asOf.getFullYear() + 1, dob.getMonth(), dob.getDate());
+        nextBday = makeBirthday(asOf.getFullYear() + 1);
       }
       const daysToNext = Math.round((nextBday.getTime() - asOf.getTime()) / 86400000);
       const dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
@@ -250,7 +256,12 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
       }
 
-      const n = tenureType.value === "years" ? Math.round(rawTenure * 12) : Math.round(rawTenure);
+      const rawMonths = tenureType.value === "years" ? Math.round(rawTenure * 12) : Math.round(rawTenure);
+      if (rawMonths <= 0) {
+        window.showToast("Tenure must be at least 1 month.", "error");
+        return;
+      }
+      const n = Math.min(1200, rawMonths);
       const r = annualRate / 12 / 100;
 
       const emi = r === 0 ? P / n : (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
@@ -261,7 +272,7 @@ document.addEventListener("DOMContentLoaded", function () {
       interestOut.textContent = window.formatCurrency(totalInterest, sym);
       totalOut.textContent = window.formatCurrency(totalPayment, sym);
 
-      const pPct = (P / totalPayment) * 100;
+      const pPct = Math.max(0, Math.min(100, (P / totalPayment) * 100));
       barPrincipal.style.width = `${pPct.toFixed(2)}%`;
       barInterest.style.width = `${(100 - pPct).toFixed(2)}%`;
 
@@ -323,6 +334,11 @@ document.addEventListener("DOMContentLoaded", function () {
       const n = parseInt(freqEl.value, 10) || 12;
       const sym = symEl.value;
 
+      if (P < 0 || monthly < 0 || rate < 0 || !Number.isFinite(P) || !Number.isFinite(monthly) || !Number.isFinite(rate)) {
+        window.showToast("Please enter non-negative principal, contribution, and rate values.", "error");
+        return;
+      }
+
       // Month-by-month simulation supporting compounding frequency n
       const r = rate / 100;
       const monthlyFactor = Math.pow(1 + r / n, n / 12) - 1;
@@ -349,7 +365,7 @@ document.addEventListener("DOMContentLoaded", function () {
       contribOut.textContent = window.formatCurrency(contributed, sym);
       earnedOut.textContent = window.formatCurrency(interestTotal, sym);
 
-      const cPct = balance > 0 ? (contributed / balance) * 100 : 100;
+      const cPct = balance > 0 ? Math.max(0, Math.min(100, (contributed / balance) * 100)) : 100;
       barPrincipal.style.width = `${cPct.toFixed(2)}%`;
       barInterest.style.width = `${Math.max(0, 100 - cPct).toFixed(2)}%`;
       tableBody.innerHTML = rows.join("");

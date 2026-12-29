@@ -40,8 +40,9 @@ document.addEventListener("DOMContentLoaded", function () {
         return `mailto:${to}${sub ? `?subject=${encodeURIComponent(sub)}` : ""}`;
       }
       if (t === "wifi") {
-        const ssid = document.getElementById("qrWifiSsid").value;
-        const pass = document.getElementById("qrWifiPass").value;
+        const escWifi = (s) => s.replace(/([\\;,:"])/g, "\\$1");
+        const ssid = escWifi(document.getElementById("qrWifiSsid").value);
+        const pass = escWifi(document.getElementById("qrWifiPass").value);
         const enc = document.getElementById("qrWifiEnc").value;
         return `WIFI:T:${enc};S:${ssid};P:${pass};;`;
       }
@@ -72,8 +73,12 @@ document.addEventListener("DOMContentLoaded", function () {
       const ec = ecSel.value || "M";
 
       try {
+        // Ensure UTF-8 encoding for non-ASCII characters (emojis, Hindi, accents, etc.)
+        if (typeof window.qrcode.stringToBytes === "function") {
+          window.qrcode.stringToBytes = (str) => Array.from(new TextEncoder().encode(str));
+        }
         const qr = window.qrcode(0, ec);
-        qr.addData(data);
+        qr.addData(data, "Byte");
         qr.make();
         const count = qr.getModuleCount();
         const marginModules = 2;
@@ -311,6 +316,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     let tmInterval = null;
     let tmRemaining = 0;
+    let tmEndTime = 0;
     let tmRunning = false;
 
     function playBeep() {
@@ -325,6 +331,7 @@ document.addEventListener("DOMContentLoaded", function () {
         osc.start();
         gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.9);
         osc.stop(ctx.currentTime + 0.9);
+        setTimeout(() => { if (ctx.state !== "closed") ctx.close().catch(() => {}); }, 1100);
       } catch (_) {}
     }
 
@@ -362,9 +369,10 @@ document.addEventListener("DOMContentLoaded", function () {
         if (tmRemaining <= 0) return window.showToast("Set a duration greater than 0 seconds.", "warning");
         tmRunning = true;
         tmStartBtn.textContent = "Pause";
+        tmEndTime = Date.now() + tmRemaining * 1000;
         tmInterval = setInterval(() => {
-          tmRemaining--;
-          tmDisplay.textContent = fmtTm(Math.max(0, tmRemaining));
+          tmRemaining = Math.max(0, Math.ceil((tmEndTime - Date.now()) / 1000));
+          tmDisplay.textContent = fmtTm(tmRemaining);
           if (tmRemaining <= 0) {
             clearInterval(tmInterval);
             tmRunning = false;
@@ -372,9 +380,10 @@ document.addEventListener("DOMContentLoaded", function () {
             playBeep();
             window.showToast("Timer finished!", "success");
           }
-        }, 1000);
+        }, 250);
       } else {
         clearInterval(tmInterval);
+        tmRemaining = Math.max(0, Math.ceil((tmEndTime - Date.now()) / 1000));
         tmRunning = false;
         tmStartBtn.textContent = "Resume";
       }
@@ -579,7 +588,7 @@ document.addEventListener("DOMContentLoaded", function () {
     function luminance({ r, g, b }) {
       const a = [r, g, b].map((v) => {
         v /= 255;
-        return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+        return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
       });
       return 0.2126 * a[0] + 0.7152 * a[1] + 0.0722 * a[2];
     }

@@ -16,6 +16,9 @@
   <meta property="og:description" content="Add clean, customizable page numbers to any PDF file locally. Choose corner or center position, format (1, Page 1 of N), font size, and cover skip.">
   <meta property="og:url" content="https://toolmitrain.in/tools/pdf-page-numbering.html">
   <meta property="og:image" content="https://toolmitrain.in/assets/images/og-banner.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Toolora – Free Privacy-First Online Tools">
 
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image">
@@ -60,13 +63,35 @@
   ]
 }
   </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "PDF Page Numbering Tool",
+  "url": "https://toolmitrain.in/tools/pdf-page-numbering.html",
+  "description": "Add clean, customizable page numbers to any PDF file locally. Choose corner or center position, format (1, Page 1 of N), font size, and cover skip.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "All",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Toolora",
+    "url": "https://toolmitrain.in/"
+  }
+}
+  </script>
 </head>
 <body data-tool="pdf-page-numbering">
   <a href="#main-content" class="skip-link">Skip to main content</a>
   <header class="site-header" id="siteHeader">
     <div class="header-inner">
       <a href="../index.html" class="brand-logo" aria-label="Toolora Home">
-        <svg class="logo-mark" width="32" height="32" viewBox="0 0 64 64" fill="none" aria-hidden="true"><defs><linearGradient id="brandGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#0f62fe"/><stop offset="100%" stop-color="#0891b2"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#brandGrad)"/><rect x="14" y="14" width="16" height="16" rx="4" fill="#fff"/><rect x="34" y="14" width="16" height="16" rx="8" fill="#bae6fd"/><rect x="14" y="34" width="16" height="16" rx="4" fill="#bae6fd"/><path d="M36 42L41 47L51 37" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg class="logo-mark" width="32" height="32" viewBox="0 0 64 64" fill="none" aria-hidden="true"><defs><linearGradient id="brandGradHeader" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#0f62fe"/><stop offset="100%" stop-color="#0891b2"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#brandGradHeader)"/><rect x="14" y="14" width="16" height="16" rx="4" fill="#fff"/><rect x="34" y="14" width="16" height="16" rx="8" fill="#bae6fd"/><rect x="14" y="34" width="16" height="16" rx="4" fill="#bae6fd"/><path d="M36 42L41 47L51 37" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span>Tool<em>ora</em></span>
       </a>
 
@@ -146,7 +171,7 @@
       <div class="container">
         <section class="tool-workspace" aria-label="PDF Page Numbering Tool workspace">
           <div class="dropzone" id="pnDropzone">
-            <input type="file" id="pnFile" accept="application/pdf,.pdf">
+            <input type="file" id="pnFile" accept="application/pdf,.pdf" aria-label="Upload PDF file to add page numbers">
             <div class="dropzone-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></div>
             <h3>Drop a PDF file to add page numbers</h3>
             <p>Stamped locally using Helvetica standard PDF font</p>
@@ -212,6 +237,17 @@
           </section>
 
           <section class="info-block">
+            <h2>Best Practices for Numbering Reports &amp; Submissions</h2>
+            <p>Clear page numbers help readers, reviewers, professors, and clients reference exact sections during meetings and edits. Choose from four professional styles—&#x27;Page 1 of N&#x27;, simple numerals (&#x27;1, 2, 3&#x27;), &#x27;1 / N&#x27;, or &#x27;- 1 -&#x27;—and position them in any top or bottom header/footer alignment.</p>
+            <p>Check &#x27;Skip first page (cover)&#x27; for theses, proposals, and client decks so numbering cleanly begins at your chosen starting number on page 2. Toolora also detects PDF page rotation flags (90°, 180°, 270°) so scanned landscape pages receive upright, properly placed stamps instead of sideways text.</p>
+            <ul class="instruction-list" style="list-style:disc;padding-left:22px;margin-top:12px;">
+            <li>Use 10–12 pt Helvetica with at least a 24 pt edge margin for classic, unobtrusive business reports.</li>
+            <li>Set Starting Number to 0 or a higher chapter offset when assembling multi-part volumes separately.</li>
+            <li>Always preview the downloaded PDF before printing to ensure page numbers don&#x27;t overlap existing footer text.</li>
+            </ul>
+          </section>
+
+                    <section class="info-block">
             <h2>Frequently Asked Questions</h2>
             <div class="faq-list" style="max-width:none;margin:0;">
           <details class="faq-item">
@@ -221,6 +257,15 @@
           <details class="faq-item">
             <summary>What if my document has a title cover page?</summary>
             <div class="faq-answer">Check &#x27;Skip first page (cover)&#x27; so numbering begins visibly on page 2.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can I start numbering at 0?</summary>
+            <div class="faq-answer">Yes. Setting Starting Number to 0 is fully supported and starts your sequence cleanly at 0.</div>
+          </details>
+          <details class="faq-item">
+            <summary>How does Skip First Page affect &#x27;Page X of N&#x27;?</summary>
+            <div class="faq-answer">Page 1 is left unstamped, and page 2 starts cleanly at your chosen starting number with the total reflecting only numbered pages.</div>
           </details>
             </div>
           </section>
@@ -277,7 +322,7 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <a href="../index.html" class="brand-logo">
-            <svg class="logo-mark" width="32" height="32" viewBox="0 0 64 64" fill="none" aria-hidden="true"><defs><linearGradient id="brandGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#0f62fe"/><stop offset="100%" stop-color="#0891b2"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#brandGrad)"/><rect x="14" y="14" width="16" height="16" rx="4" fill="#fff"/><rect x="34" y="14" width="16" height="16" rx="8" fill="#bae6fd"/><rect x="14" y="34" width="16" height="16" rx="4" fill="#bae6fd"/><path d="M36 42L41 47L51 37" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg class="logo-mark" width="32" height="32" viewBox="0 0 64 64" fill="none" aria-hidden="true"><defs><linearGradient id="brandGradFooter" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#0f62fe"/><stop offset="100%" stop-color="#0891b2"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#brandGradFooter)"/><rect x="14" y="14" width="16" height="16" rx="4" fill="#fff"/><rect x="34" y="14" width="16" height="16" rx="8" fill="#bae6fd"/><rect x="14" y="34" width="16" height="16" rx="4" fill="#bae6fd"/><path d="M36 42L41 47L51 37" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <span>Tool<em>ora</em></span>
           </a>
           <p>30 free, fast, privacy-first online tools for text, images, PDFs, calculations, web development, and everyday tasks—processed directly in your browser.</p>
@@ -305,13 +350,8 @@
 
         <div class="footer-col">
           <h4>Connect With Us</h4>
-          <p style="font-size:0.86rem;color:var(--text-secondary);margin-bottom:12px;">Follow for updates, tips, and new free browser tools.</p>
-          <div class="social-links" aria-label="Social media links">
-            <a href="https://facebook.com/yourpage" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg></a>
-            <a href="https://instagram.com/yourpage" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
-            <a href="https://youtube.com/@yourchannel" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
-            <a href="https://x.com/yourhandle" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" title="X (Twitter)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
-          </div>
+          <p style="font-size:0.86rem;color:var(--text-secondary);margin-bottom:12px;">Questions, bug reports, or tool suggestions? Reach out directly by email.</p>
+          <a href="mailto:vasant@toolmitrain.in" style="color:var(--accent-primary);font-weight:600;font-size:0.9rem;text-decoration:underline;">vasant@toolmitrain.in</a>
         </div>
       </div>
 

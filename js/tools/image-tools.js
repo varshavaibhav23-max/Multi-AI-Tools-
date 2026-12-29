@@ -156,8 +156,20 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function drawResized() {
       if (!currentImg) return;
-      const w = Math.max(1, Math.min(8000, parseInt(widthInput.value, 10) || currentImg.naturalWidth));
-      const h = Math.max(1, Math.min(8000, parseInt(heightInput.value, 10) || currentImg.naturalHeight));
+      let w = Math.max(1, parseInt(widthInput.value, 10) || currentImg.naturalWidth);
+      let h = Math.max(1, parseInt(heightInput.value, 10) || currentImg.naturalHeight);
+      if (w > 8000 || h > 8000) {
+        if (lockRatio.checked) {
+          const s = Math.min(8000 / w, 8000 / h);
+          w = Math.max(1, Math.round(w * s));
+          h = Math.max(1, Math.round(h * s));
+        } else {
+          w = Math.min(8000, w);
+          h = Math.min(8000, h);
+        }
+        widthInput.value = w;
+        heightInput.value = h;
+      }
       canvas.width = w;
       canvas.height = h;
       const ctx = canvas.getContext("2d");
@@ -216,11 +228,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
     document.getElementById("irDownloadBtn")?.addEventListener("click", async () => {
       if (!currentImg || !currentFile) return;
-      const mime = formatSelect.value;
-      const ext = mime === "image/png" ? "png" : mime === "image/webp" ? "webp" : "jpg";
-      const blob = await canvasToBlob(canvas, mime, 0.92);
-      window.downloadBlob(blob, `${stripExt(currentFile.name)}-${canvas.width}x${canvas.height}.${ext}`);
-      window.showToast("Resized image downloaded!", "success");
+      try {
+        const mime = formatSelect.value;
+        const ext = mime === "image/png" ? "png" : mime === "image/webp" ? "webp" : "jpg";
+        const blob = await canvasToBlob(canvas, mime, 0.92);
+        window.downloadBlob(blob, `${stripExt(currentFile.name)}-${canvas.width}x${canvas.height}.${ext}`);
+        window.showToast("Resized image downloaded!", "success");
+      } catch (err) {
+        window.showToast(err.message || "Failed to export resized image.", "error");
+      }
     });
   }
 
@@ -430,6 +446,14 @@ document.addEventListener("DOMContentLoaded", function () {
         const [rw, rh] = aspectSelect.value.split(":").map(Number);
         const ratio = rw / rh;
         h = w / ratio;
+        if (x + w > currentImg.naturalWidth) {
+          w = currentImg.naturalWidth - x;
+          h = w / ratio;
+        }
+        if (y + h > currentImg.naturalHeight) {
+          h = currentImg.naturalHeight - y;
+          w = h * ratio;
+        }
       }
       if (w > 10 && h > 10) {
         crop = { x, y, w, h };
@@ -485,11 +509,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
     document.getElementById("cropDownloadBtn")?.addEventListener("click", async () => {
       if (!currentImg || !currentFile) return;
-      const mime = formatSelect.value;
-      const ext = mime === "image/png" ? "png" : mime === "image/webp" ? "webp" : "jpg";
-      const blob = await canvasToBlob(previewCanvas, mime, 0.92);
-      window.downloadBlob(blob, `${stripExt(currentFile.name)}-cropped.${ext}`);
-      window.showToast("Cropped image downloaded!", "success");
+      try {
+        const mime = formatSelect.value;
+        const ext = mime === "image/png" ? "png" : mime === "image/webp" ? "webp" : "jpg";
+        const blob = await canvasToBlob(previewCanvas, mime, 0.92);
+        window.downloadBlob(blob, `${stripExt(currentFile.name)}-cropped.${ext}`);
+        window.showToast("Cropped image downloaded!", "success");
+      } catch (err) {
+        window.showToast(err.message || "Failed to export cropped image.", "error");
+      }
     });
   }
 
